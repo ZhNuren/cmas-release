@@ -1,0 +1,39 @@
+# weights, packs, data, outputs
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+data/
+outputs/
+packs/
+*.npz
+*.npy
+# python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+# gradio
+.gradio/
+flagged/
+
+# shipped example steering packs (small, fp16)
+!assets/packs/
+!assets/packs/*.pt
+!assets/packs_medical/
+!assets/packs_medical/*.pt
+
+# example metadata (names / RLE only) under examples/data is shipped
+!examples/data/
+!examples/data/*.json
+third_party/
+
+# equivalence checks against the paper code (need the private research code and outputs)
+tests/equivalence/
+
+# Gradio auto-generated type stubs
+*.pyi

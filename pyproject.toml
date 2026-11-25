@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmas"
+version = "0.2.0"
+description = "Cross-modal activation steering (CMAS) for SAM3 and Medical-SAM3"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "torch>=2.5",
+    "torchvision",
+    "numpy",
+    "pillow",
+    # SAM3 itself: install the official repository at the pinned commit (see README), e.g.
+    # pip install "sam3 @ git+https://github.com/facebookresearch/sam3.git@6dbb02bd38288df755dfa1378000a861e65b84f6"
+]
+
+[project.optional-dependencies]
+# imageio[ffmpeg] (bundled ffmpeg with libx264): video input / output of the demo's "Video (frame by frame)" tab
+demo = ["gradio==6.31.0", "imageio[ffmpeg]>=2.30"]
+examples = ["pycocotools"]
+# examples/moca_example.py: optional S_alpha / F_beta^w / E_phi / mDice (py_sod_metrics; pulls opencv-python-headless,
+# scikit-image, scikit-learn - install it in a separate environment if opencv-python is already there). Dice@0.5 needs nothing.
+moca = ["pysodmetrics>=1.4"]
+# Medical-SAM3 path (cmas.medical): scoring needs scipy (surface distances); Medical-SAM3 itself is a git clone at a
+# pinned commit (see README / docs/DATA.md), plus its own requirements (timm, ftfy, regex, iopath, huggingface_hub).
+medical = ["scipy<2", "timm>=1.0.17", "ftfy", "regex", "iopath>=0.1.10", "huggingface_hub"]
+nifti = ["nibabel"]
+# demo/medical_app.py (Medical-SAM3 Gradio demo; use together with "medical")
+medical-demo = ["gradio==6.31.0", "nibabel", "plotly", "scikit-image", "pandas"]
+
+[tool.setuptools]
+packages = ["cmas", "cmas.medical"]
+
+[tool.setuptools.package-data]
+"cmas.medical" = ["class_names.json"]

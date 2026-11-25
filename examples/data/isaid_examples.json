@@ -1,0 +1,445 @@
+{
+ "source": "iSAID-5i (official SDM-Net release, 256x256 patches), GF-SAM protocol A val pairs; supports = 5 fixed iSAID train patches per class (np.random.RandomState(0) draw). Patch names and class ids only: iSAID/DOTA images and annotations are for academic use and are not redistributed.",
+ "layout": "<isaid_root>/{train,val}/images/<patch>.png and <isaid_root>/{train,val}/semantic_png/<patch>_instance_color_RGB.png (single-channel label image, value = class id + 1)",
+ "note": "One task per iSAID-5i fold, as in the paper: all 5 fold classes provide supports (one site by leave-one-support-out over the 25 units, one alpha, V_c per class); query patches are listed for the showcase classes only.",
+ "tasks": [
+  {
+   "isaid5i_fold": 0,
+   "paper": {
+    "site": "encoder.1",
+    "alpha": 3.614778858726765
+   },
+   "classes": [
+    {
+     "isaid_id": 0,
+     "name": "ship",
+     "prompt": "ship",
+     "paper": {
+      "class_miou_text": 26.42,
+      "class_miou_cmas": 49.63
+     },
+     "supports": [
+      {
+       "patch": "P0857_412_668_206_462",
+       "split": "train"
+      },
+      {
+       "patch": "P0875_824_1080_618_874",
+       "split": "train"
+      },
+      {
+       "patch": "P0896_2060_2316_412_668",
+       "split": "train"
+      },
+      {
+       "patch": "P0899_412_668_1895_2151",
+       "split": "train"
+      },
+      {
+       "patch": "P2706_412_668_412_668",
+       "split": "train"
+      }
+     ],
+     "queries": [
+      {
+       "patch": "P0704_1030_1286_1442_1698",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 91.1
+       }
+      },
+      {
+       "patch": "P2794_824_1080_2266_2522",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 90.1
+       }
+      },
+      {
+       "patch": "P0837_412_668_412_668",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 90.0
+       }
+      },
+      {
+       "patch": "P0864_1648_1904_2266_2522",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 89.5
+       }
+      }
+     ]
+    },
+    {
+     "isaid_id": 1,
+     "name": "storage tank",
+     "prompt": "storage tank",
+     "paper": {
+      "class_miou_text": 49.64,
+      "class_miou_cmas": 51.74
+     },
+     "supports": [
+      {
+       "patch": "P1281_1854_2110_2678_2934",
+       "split": "train"
+      },
+      {
+       "patch": "P2739_1236_1492_2472_2728",
+       "split": "train"
+      },
+      {
+       "patch": "P0139_412_668_618_874",
+       "split": "train"
+      },
+      {
+       "patch": "P2670_618_874_412_668",
+       "split": "train"
+      },
+      {
+       "patch": "P1849_0_256_2472_2728",
+       "split": "train"
+      }
+     ],
+     "queries": []
+    },
+    {
+     "isaid_id": 2,
+     "name": "baseball diamond",
+     "prompt": "baseball diamond",
+     "paper": {
+      "class_miou_text": 1.58,
+      "class_miou_cmas": 23.3
+     },
+     "supports": [
+      {
+       "patch": "P2116_412_668_1030_1286",
+       "split": "train"
+      },
+      {
+       "patch": "P0388_618_874_335_591",
+       "split": "train"
+      },
+      {
+       "patch": "P0232_1236_1492_1030_1286",
+       "split": "train"
+      },
+      {
+       "patch": "P2207_0_256_0_256",
+       "split": "train"
+      },
+      {
+       "patch": "P0050_824_1080_824_1080",
+       "split": "train"
+      }
+     ],
+     "queries": []
+    },
+    {
+     "isaid_id": 3,
+     "name": "tennis court",
+     "prompt": "tennis court",
+     "paper": {
+      "class_miou_text": 53.0,
+      "class_miou_cmas": 57.94
+     },
+     "supports": [
+      {
+       "patch": "P0201_1030_1286_618_874",
+       "split": "train"
+      },
+      {
+       "patch": "P1964_206_462_206_462",
+       "split": "train"
+      },
+      {
+       "patch": "P0687_206_462_618_874",
+       "split": "train"
+      },
+      {
+       "patch": "P1832_1236_1492_824_1080",
+       "split": "train"
+      },
+      {
+       "patch": "P1470_618_874_3502_3758",
+       "split": "train"
+      }
+     ],
+     "queries": []
+    },
+    {
+     "isaid_id": 4,
+     "name": "basketball court",
+     "prompt": "basketball court",
+     "paper": {
+      "class_miou_text": 13.03,
+      "class_miou_cmas": 37.91
+     },
+     "supports": [
+      {
+       "patch": "P2653_1648_1904_618_874",
+       "split": "train"
+      },
+      {
+       "patch": "P0495_0_256_206_462",
+       "split": "train"
+      },
+      {
+       "patch": "P0124_1236_1492_824_1080",
+       "split": "train"
+      },
+      {
+       "patch": "P2651_1442_1698_618_874",
+       "split": "train"
+      },
+      {
+       "patch": "P1464_4120_4376_1030_1286",
+       "split": "train"
+      }
+     ],
+     "queries": [
+      {
+       "patch": "P1189_609_865_648_904",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 96.6
+       }
+      },
+      {
+       "patch": "P2166_0_256_206_462",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 95.0
+       }
+      },
+      {
+       "patch": "P0673_618_874_824_1080",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 94.6
+       }
+      },
+      {
+       "patch": "P0457_412_668_618_874",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 92.6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "isaid5i_fold": 2,
+   "paper": {
+    "site": "encoder.3.self_attn",
+    "alpha": 2.636279005988888
+   },
+   "classes": [
+    {
+     "isaid_id": 10,
+     "name": "swimming pool",
+     "prompt": "swimming pool",
+     "paper": {
+      "class_miou_text": 45.88,
+      "class_miou_cmas": 63.71
+     },
+     "supports": [
+      {
+       "patch": "P0826_412_668_380_636",
+       "split": "train"
+      },
+      {
+       "patch": "P1382_3708_3964_412_668",
+       "split": "train"
+      },
+      {
+       "patch": "P0227_618_874_412_668",
+       "split": "train"
+      },
+      {
+       "patch": "P0731_412_668_1363_1619",
+       "split": "train"
+      },
+      {
+       "patch": "P0826_206_462_380_636",
+       "split": "train"
+      }
+     ],
+     "queries": []
+    },
+    {
+     "isaid_id": 11,
+     "name": "roundabout",
+     "prompt": "roundabout",
+     "paper": {
+      "class_miou_text": 22.62,
+      "class_miou_cmas": 0.02
+     },
+     "supports": [
+      {
+       "patch": "P1382_4326_4582_618_874",
+       "split": "train"
+      },
+      {
+       "patch": "P0087_824_1080_824_1080",
+       "split": "train"
+      },
+      {
+       "patch": "P0087_618_874_824_1080",
+       "split": "train"
+      },
+      {
+       "patch": "P1408_1442_1698_1648_1904",
+       "split": "train"
+      },
+      {
+       "patch": "P1446_2060_2316_1236_1492",
+       "split": "train"
+      }
+     ],
+     "queries": []
+    },
+    {
+     "isaid_id": 12,
+     "name": "soccer ball field",
+     "prompt": "soccer ball field",
+     "paper": {
+      "class_miou_text": 5.4,
+      "class_miou_cmas": 52.82
+     },
+     "supports": [
+      {
+       "patch": "P1794_1648_1904_2472_2728",
+       "split": "train"
+      },
+      {
+       "patch": "P0144_206_462_412_668",
+       "split": "train"
+      },
+      {
+       "patch": "P0164_618_874_824_1080",
+       "split": "train"
+      },
+      {
+       "patch": "P1445_412_668_4326_4582",
+       "split": "train"
+      },
+      {
+       "patch": "P2650_824_1080_1648_1904",
+       "split": "train"
+      }
+     ],
+     "queries": [
+      {
+       "patch": "P1463_1442_1698_1236_1492",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 99.9
+       }
+      },
+      {
+       "patch": "P2587_824_1080_1648_1904",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 99.7
+       }
+      },
+      {
+       "patch": "P0466_0_256_1030_1286",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 99.7
+       }
+      },
+      {
+       "patch": "P1456_1030_1286_618_874",
+       "split": "val",
+       "paper": {
+        "text_iou_256": 0.0,
+        "cmas_iou_256": 99.5
+       }
+      }
+     ]
+    },
+    {
+     "isaid_id": 13,
+     "name": "plane",
+     "prompt": "plane",
+     "paper": {
+      "class_miou_text": 69.76,
+      "class_miou_cmas": 69.59
+     },
+     "supports": [
+      {
+       "patch": "P1140_2472_2728_2266_2522",
+       "split": "train"
+      },
+      {
+       "patch": "P2201_0_256_824_1080",
+       "split": "train"
+      },
+      {
+       "patch": "P1142_824_1080_412_668",
+       "split": "train"
+      },
+      {
+       "patch": "P1140_618_874_1030_1286",
+       "split": "train"
+      },
+      {
+       "patch": "P1502_412_668_1236_1492",
+       "split": "train"
+      }
+     ],
+     "queries": []
+    },
+    {
+     "isaid_id": 14,
+     "name": "harbor",
+     "prompt": "harbor",
+     "paper": {
+      "class_miou_text": 18.25,
+      "class_miou_cmas": 32.56
+     },
+     "supports": [
+      {
+       "patch": "P0335_618_874_824_1080",
+       "split": "train"
+      },
+      {
+       "patch": "P2673_824_1080_1236_1492",
+       "split": "train"
+      },
+      {
+       "patch": "P0750_561_817_1442_1698",
+       "split": "train"
+      },
+      {
+       "patch": "P0944_0_256_0_256",
+       "split": "train"
+      },
+      {
+       "patch": "P2007_1854_2110_824_1080",
+       "split": "train"
+      }
+     ],
+     "queries": []
+    }
+   ]
+  }
+ ],
+ "query_selection": "Query patches: GF-SAM protocol A val pairs where the published run went text-only empty -> CMAS non-empty, GT >= 500 px, and the CMAS default output reached IoU >= 0.7 with two independently collected release packs (click optimisation is GPU-nondeterministic, so single-run successes are not always reproducible); one patch per source scene."
+}
