@@ -1,0 +1,66 @@
+# CMAS demos with Docker Compose (docs/DOCKER.md). Run from the repository root:
+#
+#   docker compose -f docker/docker-compose.yml up natural-demo        # http://127.0.0.1:7860
+#   docker compose -f docker/docker-compose.yml up medical-demo        # http://127.0.0.1:7861
+#
+# One-off commands (examples) reuse a service's image and mounts; `run` does not publish the ports:
+#
+#   docker compose -f docker/docker-compose.yml run --rm natural-demo \
+#       python examples/lvis_fewshot.py --out outputs/lvis
+#   docker compose -f docker/docker-compose.yml run --rm medical-demo \
+#       python examples/medical_example.py apply --dataset RAOS --max_cases 5
+#
+# Host paths (relative to this file) and the host address the ports bind to can be changed with environment
+# variables, e.g. CMAS_CHECKPOINTS=/path/to/checkpoints CMAS_DATA=/path/to/data docker compose ... up natural-demo.
+# The ports bind to 127.0.0.1 by default (the demos are local research tools); CMAS_BIND=0.0.0.0 exposes them.
+
+x-cmas-common: &cmas-common
+  volumes:
+    - ${CMAS_CHECKPOINTS:-../checkpoints}:/checkpoints:ro
+    - ${CMAS_DATA:-../data}:/data:ro
+    - ${CMAS_OUTPUTS:-../outputs}:/outputs
+    - cmas-cache:/home/cmas/.cache
+  deploy:
+    resources:
+      reservations:
+        devices:
+          # GPUs via CDI (Container Device Interface). With the NVIDIA runtime hook instead (docker run --gpus all):
+          #   - driver: nvidia
+          #     count: all
+          #     capabilities: [gpu]
+          - driver: cdi
+            device_ids: [nvidia.com/gpu=all]
+            capabilities: [gpu]
+  restart: "no"
+
+services:
+  natural-demo:
+    <<: *cmas-common
+    image: cmas:natural
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: natural
+      args:
+        USER_UID: ${CMAS_UID:-1000}
+        USER_GID: ${CMAS_GID:-1000}
+    ports:
+      - "${CMAS_BIND:-127.0.0.1}:7860:7860"
+    command: ["python", "demo/app.py", "--host", "0.0.0.0", "--port", "7860"]
+
+  medical-demo:
+    <<: *cmas-common
+    image: cmas:medical
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: medical
+      args:
+        USER_UID: ${CMAS_UID:-1000}
+        USER_GID: ${CMAS_GID:-1000}
+    ports:
+      - "${CMAS_BIND:-127.0.0.1}:7861:7861"
+    command: ["python", "demo/medical_app.py", "--host", "0.0.0.0", "--port", "7861"]
+
+volumes:
+  cmas-cache:

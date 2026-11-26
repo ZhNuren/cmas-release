@@ -1,0 +1,30 @@
+# Build context for docker/Dockerfile: the repository code and the shipped steering packs only.
+.git
+.gitignore
+.dockerignore
+.venv
+venv
+**/__pycache__
+**/*.pyc
+**/*.pyi
+*.egg-info
+build
+dist
+.pytest_cache
+.gradio
+flagged
+# weights, datasets, outputs, local clones: mounted at runtime, never baked in (licences)
+checkpoints
+data
+outputs
+packs
+third_party
+**/*.pth
+**/*.ckpt
+**/*.safetensors
+**/*.npz
+**/*.npy
+# research-only equivalence checks
+tests/equivalence
+# docker files are not needed inside the image (constraints.txt is copied explicitly)
+docker/docker-compose.yml

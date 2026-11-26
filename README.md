@@ -59,7 +59,8 @@ pip install "sam3 @ git+https://github.com/facebookresearch/sam3.git@6dbb02bd382
 pip install -e ".[demo]"                                   # cmas + gradio 6.31.0
 ```
 SAM3 weights (`sam3.pt`, not included) come from Hugging Face `facebook/sam3`. Medical-SAM3 needs a **separate**
-environment. Details, extras and checkpoints: [docs/INSTALL.md](docs/INSTALL.md).
+environment. Details, extras and checkpoints: [docs/INSTALL.md](docs/INSTALL.md); Docker images for both:
+[docs/DOCKER.md](docs/DOCKER.md).
 
 ## Quick start
 
@@ -86,6 +87,7 @@ More (several classes, saving packs, test-time adaptation): [docs/NATURAL.md](do
 | [docs/EXAMPLES.md](docs/EXAMPLES.md) | LVIS-92i, iSAID-5i, MoCA-Mask and medical example scripts, what each reproduces, verified runs |
 | [docs/DEMO.md](docs/DEMO.md) | the two Gradio demos (natural images / videos and 3D medical), every tab, how to launch |
 | [docs/DATA.md](docs/DATA.md) | checkpoints and datasets: what to download, from where, and where to put it |
+| [docs/DOCKER.md](docs/DOCKER.md) | Docker images for both environments (`cmas:natural`, `cmas:medical`): build, demos, examples, GPU access |
 | [assets/packs/README.md](assets/packs/README.md) | shipped SAM3 steering packs (LVIS, iSAID-5i, MoCA-Mask) |
 | [assets/packs_medical/README.md](assets/packs_medical/README.md) | shipped Medical-SAM3 steering vectors (RAOS, MRISegmenter, ToothFairy2) |
 

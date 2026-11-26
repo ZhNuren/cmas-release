@@ -5,7 +5,8 @@
 CMAS is implemented for two models that must live in **separate environments**: SAM3 (natural images and videos,
 `cmas`) and Medical-SAM3 V2 (3D volumes, `cmas.medical`). Medical-SAM3's package is a fork that is also named `sam3`,
 so the two cannot be imported in the same process. This page covers both setups, the model weights and the optional
-extras. Dataset downloads are in [DATA.md](DATA.md).
+extras. Dataset downloads are in [DATA.md](DATA.md). Both environments are also available as Docker images
+([DOCKER.md](DOCKER.md)).
 
 **Contents**
 - [SAM3 (natural images and videos)](#sam3-natural-images-and-videos)

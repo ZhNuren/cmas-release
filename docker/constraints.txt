@@ -1,0 +1,17 @@
+# Version pins for the Docker images (pip install -c docker/constraints.txt ...).
+# torch / torchvision: the build the release was verified with (2.10 + cu128); installed from the cu128 index first,
+# these lines only stop later installs from replacing them (2.10.0 matches 2.10.0+cu128).
+torch==2.10.0
+torchvision==0.25.0
+# SAM3 at the pinned commit requires numpy < 2; the pins below are releases that still support numpy 1.26.
+numpy==1.26.4
+scipy==1.17.1
+pandas==3.0.5
+scikit-image==0.26.0
+nibabel==5.3.2
+opencv-python-headless==4.11.0.86
+pycocotools==2.0.11
+# SAM3 locates its BPE vocabulary with pkg_resources (part of setuptools).
+setuptools==81.0.0
+gradio==6.31.0
+ftfy==6.1.1
