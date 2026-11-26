@@ -17,6 +17,7 @@ copperhead_snake gives Dice@0.5 .044 -> .727 (text-only -> text + CMAS), and `me
 
 **Contents**
 - [Prerequisites](#prerequisites)
+- [Pull the prebuilt images](#pull-the-prebuilt-images)
 - [Build](#build)
 - [Mounts and environment](#mounts-and-environment)
 - [GPU access](#gpu-access)
@@ -35,6 +36,19 @@ copperhead_snake gives Dice@0.5 .044 -> .727 (text-only -> text + CMAS), and `me
   on request) and [INSTALL.md](INSTALL.md#medical-sam3-3d-volumes) (`checkpoint_3D_checkpoint8.pt`, 10.3 GB). The
   Medical-SAM3 code itself is cloned inside the medical image; no local clone is needed.
 - Datasets as needed, in the layout of [DATA.md](DATA.md#recommended-layout).
+
+## Pull the prebuilt images
+
+Both images are published on the GitHub Container Registry, so you can skip the build:
+```bash
+docker pull ghcr.io/zhnuren/cmas:natural       # or the fixed version :natural-v1.0
+docker pull ghcr.io/zhnuren/cmas:medical       # or :medical-v1.0
+docker tag ghcr.io/zhnuren/cmas:natural cmas:natural   # optional: use the short names of the commands below
+docker tag ghcr.io/zhnuren/cmas:medical cmas:medical
+```
+Each is about 5 GB to download (about 14 GB on disk; the two share their base layers). They contain the code and its
+dependencies only (no weights, no data) and were built with the container user's UID / GID 1000: if your user ID is
+different, add `--user $(id -u):$(id -g)` to `docker run`, or build the images yourself (next section).
 
 ## Build
 

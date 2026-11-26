@@ -90,6 +90,9 @@ ENV CMAS_SAM3_CKPT=/checkpoints/sam3.pt \
 USER cmas
 EXPOSE 7860
 CMD ["python", "demo/app.py", "--host", "0.0.0.0", "--port", "7860"]
+LABEL org.opencontainers.image.source="https://github.com/ZhNuren/cmas-release" \
+      org.opencontainers.image.description="CMAS: Cross-Modal Activation Steering for promptable segmentation models (SAM3, natural images). No model weights or datasets included." \
+      org.opencontainers.image.licenses="MIT AND LicenseRef-SAM-License"
 
 # ---------------------------------------------------------------------------------------------------------------------
 FROM base AS medical
@@ -132,3 +135,6 @@ ENV MEDICAL_SAM3_ROOT=/opt/Medical-SAM3 \
 USER cmas
 EXPOSE 7861
 CMD ["python", "demo/medical_app.py", "--host", "0.0.0.0", "--port", "7861"]
+LABEL org.opencontainers.image.source="https://github.com/ZhNuren/cmas-release" \
+      org.opencontainers.image.description="CMAS: Cross-Modal Activation Steering for promptable segmentation models (Medical-SAM3, 3D medical volumes). No model weights or datasets included." \
+      org.opencontainers.image.licenses="MIT AND LicenseRef-SAM-License"
