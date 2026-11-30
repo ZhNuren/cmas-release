@@ -88,7 +88,7 @@ More (several classes, saving packs, test-time adaptation): [docs/NATURAL.md](do
 | [docs/DEMO.md](docs/DEMO.md) | the two Gradio demos (natural images / videos and 3D medical), every tab, how to launch |
 | [docs/DATA.md](docs/DATA.md) | checkpoints and datasets: what to download, from where, and where to put it |
 | [docs/DOCKER.md](docs/DOCKER.md) | Docker images for both environments (prebuilt on ghcr.io or build your own): demos, examples, GPU access |
-| [assets/packs/README.md](assets/packs/README.md) | shipped SAM3 steering packs (LVIS, iSAID-5i, MoCA-Mask) |
+| [assets/packs/README.md](assets/packs/README.md) | shipped SAM3 steering packs (LVIS, iSAID-5i, MoCA-Mask) and the paper's full LVIS-92i / iSAID-5i fold packs (LVIS-92i: `python scripts/download_packs.py`) |
 | [assets/packs_medical/README.md](assets/packs_medical/README.md) | shipped Medical-SAM3 steering vectors (RAOS, MRISegmenter, ToothFairy2) |
 
 ## Research use

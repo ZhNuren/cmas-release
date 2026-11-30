@@ -13,6 +13,7 @@ steering vectors and can rebuild them. Each section lists what the script reprod
 - [LVIS-92i and iSAID-5i: 5 supports per class → queries where SAM3 text-only finds nothing](#lvis-92i-and-isaid-5i-5-supports-per-class--queries-where-sam3-text-only-finds-nothing)
   - [LVIS-92i](#lvis-92i)
   - [iSAID-5i](#isaid-5i)
+  - [The paper's full fold packs](#the-papers-full-fold-packs)
 - [MoCA-Mask (video)](#moca-mask-video)
 - [Medical: RAOS / MRISegmenter](#medical-raos--mrisegmenter)
 - [Your own images](#your-own-images)
@@ -85,6 +86,35 @@ this run, so expect one or two queries to vary between runs.
 
 Without a GPU-deterministic click optimisation, exact IoUs vary slightly from run to run (see
 [NATURAL.md, Notes](NATURAL.md#notes)).
+
+### The paper's full fold packs
+
+Instead of building a pack from the supports, both scripts can apply the paper's own steering packs (`--pack`; no support
+images are needed then): one pack per fold with all of its classes, the fold's site and alpha, and V_c bit-identical to
+the paper's test ([packs README](../assets/packs/README.md#the-papers-full-fold-packs-lvis-92i-isaid-5i)). The three iSAID-5i packs ship in
+`assets/packs/`; the ten LVIS-92i packs (~244 MB each) are on the GitHub release `v1.0-packs`:
+```bash
+python scripts/download_packs.py --folds 2,4,6,8      # the folds of the 5 example classes -> assets/packs/lvis92i/
+python examples/lvis_fewshot.py --checkpoint checkpoints/sam3.pt --out outputs/lvis_paper \
+    --pack "assets/packs/lvis92i/lvis92i_fold{fold}.pt"                 # {fold} = each class's LVIS-92i fold
+python examples/isaid_fewshot.py --checkpoint checkpoints/sam3.pt --isaid_root /path/to/iSAID_patches \
+    --out outputs/isaid_paper --pack "assets/packs/isaid5i_fold{fold}.pt"
+```
+Verified run (RTX 5090, 2026-11-30): LVIS, the 4 fold packs of the 5 example classes (site `encoder.3.self_attn`, alpha
+3.208 / 3.140 / 3.301 / 3.276 for folds 2 / 4 / 6 / 8): all 16 empty text-only queries become correct (IoU >= 0.5), mean
+IoU 0 -> .947, each within .005 of the paper's per-episode IoU. iSAID-5i, `isaid5i_fold0.pt` (encoder.1, alpha 3.615)
+and `isaid5i_fold2.pt` (encoder.3.self_attn, 2.636): all 12 empty queries become correct, mean IoU 0 -> .949. Unlike
+`--site loo` / `paper`, these results do not depend on a fresh click optimisation.
+
+From Python (any LVIS class of the fold, prompt = LVIS name with `_` -> space):
+```python
+from cmas import Sam3Adapter, SteeringPack, Steerer, predict
+sam = Sam3Adapter.load("checkpoints/sam3.pt")
+pack = SteeringPack.load("assets/packs/lvis92i/lvis92i_fold2.pt")
+print(pack.site, pack.alpha, len(pack.prompts))                     # encoder.3.self_attn 3.2076... 92
+steerer = Steerer(sam, pack)
+pred = predict(sam, image, "thermometer", steerer)                  # pred.mask = SAM3's default output with CMAS
+```
 
 ## MoCA-Mask (video)
 

@@ -16,6 +16,8 @@ with 5 classes the top sites are near-tied (fold 2: three sites within 0.01 Dice
 GPU-nondeterministic, so a fresh collection can flip the pick (we saw fold 2 pick encoder.2.mlp, which fails on soccer
 ball field). Query patches are listed for the showcase classes (ship, basketball court, soccer ball field); --classes restricts the
 folds and queries to those classes.
+--pack applies saved packs instead of building them (no support patches needed), e.g. the paper's own fold packs:
+--pack "assets/packs/isaid5i_fold{fold}.pt" ({fold} = the task's iSAID-5i fold).
 """
 import argparse
 import json
@@ -55,6 +57,8 @@ def main():
     ap.add_argument("--out", default="outputs/isaid_fewshot")
     ap.add_argument("--site", default="paper", help="paper (default: the fold's published site) | loo | any site name")
     ap.add_argument("--classes", default="", help="comma list of class names (default: all in the json)")
+    ap.add_argument("--pack", default="", help="apply this saved pack instead of building one; '{fold}' in the path is "
+                    "replaced by the task's iSAID-5i fold (e.g. assets/packs/isaid5i_fold{fold}.pt)")
     a = ap.parse_args()
     site = parse_site(a.site)
     if not a.checkpoint:
@@ -62,7 +66,7 @@ def main():
     d = json.load(open(DATA))
     want = set(a.classes.split(",")) if a.classes else None
 
-    from cmas import Sam3Adapter, Support
+    from cmas import Sam3Adapter, SteeringPack, Support
     sam = None
     totals = []
     for t in d["tasks"]:
@@ -70,7 +74,7 @@ def main():
         if want and not any(c["name"] in want for c in classes):
             continue
         task = {}
-        for c in classes:   # supports of ALL classes of the fold (the task), as in the paper
+        for c in (classes if not a.pack else []):   # supports of ALL classes of the fold (the task), as in the paper
             sups = []
             for sp in c["supports"]:
                 img, m = load(a.isaid_root, sp["split"], sp["patch"], c["isaid_id"])
@@ -87,10 +91,19 @@ def main():
         os.makedirs(out, exist_ok=True)
         if sam is None:
             sam = Sam3Adapter.load(a.checkpoint)
-        print(f"\n=== iSAID-5i fold {t['isaid5i_fold']} task: {', '.join(task)} ({sum(map(len, task.values()))} supports)")
-        t0 = time.time()
-        pack, info = build(sam, task, t["paper"]["site"] if site == "paper" else site, out)
-        print(f"built in {time.time() - t0:.0f}s: site {pack.site}, alpha {pack.alpha}")
+        if a.pack:
+            path = a.pack.replace("{fold}", str(t["isaid5i_fold"]))
+            pack = SteeringPack.load(path)
+            missing = [p for p, *_ in queries if p not in pack.vectors]
+            if missing:
+                raise SystemExit(f"{path} has no vector for {sorted(set(missing))}")
+            info = {"site_rule": f"saved pack {path}", "site": pack.site, "alpha": pack.alpha}
+            print(f"\n=== iSAID-5i fold {t['isaid5i_fold']}: {path} (site {pack.site}, alpha {pack.alpha})")
+        else:
+            print(f"\n=== iSAID-5i fold {t['isaid5i_fold']} task: {', '.join(task)} ({sum(map(len, task.values()))} supports)")
+            t0 = time.time()
+            pack, info = build(sam, task, t["paper"]["site"] if site == "paper" else site, out)
+            print(f"built in {time.time() - t0:.0f}s: site {pack.site}, alpha {pack.alpha}")
         totals.append(summarize(apply(sam, pack, queries, out), info, out))
     n = sum(x["n_queries"] for x in totals)
     print(f"\nALL: {n} queries, text-only empty {sum(x['text_empty'] for x in totals)}, empty -> IoU >= 0.5 with CMAS "

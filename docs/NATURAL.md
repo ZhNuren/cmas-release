@@ -47,7 +47,9 @@ V_c stays per class. [`examples/build_and_apply.py`](../examples/build_and_apply
 
 Small fp16 packs built from 5 annotated images per class (LVIS, iSAID-5i, MoCA-Mask) ship in
 [`assets/packs/`](../assets/packs/README.md), e.g. `SteeringPack.load("assets/packs/lvis_5classes.pt")`. How they were
-built and how they compare with the fp32 originals is in that folder's README.
+built and how they compare with the fp32 originals is in that folder's README. The paper's own fold packs (all classes of
+a fold, the paper's site, alpha and vectors) are `assets/packs/isaid5i_fold{0,1,2}.pt` and, for LVIS-92i, ten ~244 MB
+files on the GitHub release `v1.0-packs` (`python scripts/download_packs.py [--folds 0,2]` -> `assets/packs/lvis92i/`).
 
 ## Test-time adaptation from clicks
 
