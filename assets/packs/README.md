@@ -9,7 +9,7 @@ support; one site and one alpha for the whole task; V_c per class), exactly as i
 | `lvis_5classes.pt` | LVIS, 5 classes, supports = 5 fixed LVIS-train images per class | encoder.3.self_attn | 2.329 | thermometer, flashlight, pastry, gravy boat, dinghy | 13.3 MB |
 | `isaid5i_fold0_ship_basketball_court.pt` | iSAID-5i fold 0 (5 classes, 5 iSAID-train patches each) | encoder.1 | 3.827 | ship, basketball court | 5.3 MB |
 | `isaid5i_fold2_soccer_ball_field.pt` | iSAID-5i fold 2 (5 classes, 5 iSAID-train patches each) | encoder.3.self_attn | 2.674 | soccer ball field | 2.7 MB |
-| `moca_animal.pt` | MoCA-Mask, the paper's K = 5 run (Table 2): middle annotated frame of 5 training videos, prompt "animal" | encoder.4 | 3.244 | animal | 2.7 MB |
+| `moca_animal.pt` | MoCA-Mask, the paper's B = 5 run (Table 2): middle annotated frame of 5 training videos, prompt "animal" | encoder.4 | 3.244 | animal | 2.7 MB |
 
 `moca_animal.pt` is not a release rebuild: it is the paper's own vector, converted from the research steering DB of the
 K = 5 run (V and alpha bit-identical to the research formula, then stored in
