@@ -2,7 +2,7 @@
 
 **Steering to the Point: Cross-Modal Activation Steering for Few-Shot Adaptation of Promptable Segmentation Models**
 
-[Project page](https://zhnuren.github.io/cmas-project-page/) · Paper (arXiv: coming soon) · [Documentation](#documentation)
+[Project page](https://zhnuren.github.io/cmas-project-page/) · [Paper (arXiv)](https://arxiv.org/abs/2611.35179) · [Documentation](#documentation)
 
 **Contents:** [Overview](#overview) · [Key results](#key-results) · [Install](#install) · [Quick start](#quick-start) ·
 [Documentation](#documentation) · [Research use](#research-use) · [Citation](#citation) · [Licence](#licence)
@@ -103,7 +103,7 @@ More (several classes, saving packs, test-time adaptation): [docs/NATURAL.md](do
 @article{zhaksylyk2026cmas,
   title   = {Steering to the Point: Cross-Modal Activation Steering for Few-Shot Adaptation of Promptable Segmentation Models},
   author  = {Zhaksylyk, Nuren and Christmann, Philipp and Fritz, Mario},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2611.35179},
   year    = {2026}
 }
 ```
